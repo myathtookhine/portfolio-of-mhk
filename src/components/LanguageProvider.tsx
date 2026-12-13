@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { LanguageContext, type Lang, type Text } from '../i18n'
+import { LANGS, LanguageContext, type Lang, type Text } from '../i18n'
 
 const STORAGE_KEY = 'lang'
 
 // English by default; remembers the visitor's choice when storage is available.
 function readSaved(): Lang {
   try {
-    return localStorage.getItem(STORAGE_KEY) === 'my' ? 'my' : 'en'
+    const saved = localStorage.getItem(STORAGE_KEY)
+    return LANGS.find((l) => l === saved) ?? 'en'
   } catch {
     return 'en'
   }
@@ -15,7 +16,7 @@ function readSaved(): Lang {
 export default function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(readSaved)
 
-  // lang="my" switches on the Myanmar typography rules in index.css.
+  // lang="my" and lang="th" switch on their own typography rules in index.css.
   useEffect(() => {
     document.documentElement.lang = lang
   }, [lang])

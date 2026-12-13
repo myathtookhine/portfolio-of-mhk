@@ -68,12 +68,12 @@ export default function Contact() {
               {t(ui.contact.sayHello)} <Icon name="mail" size={14} />
             </Button>
             <Button
-              href={profile.cvUrl}
+              href={profile.resumeUrl}
               variant="outline"
               download
               onClick={() => trackEvent('cv_download', { placement: 'contact' })}
             >
-              {t(ui.hero.downloadCv)} <Icon name="download" size={14} />
+              {t(ui.hero.downloadResume)} <Icon name="download" size={14} />
             </Button>
           </div>
         </div>

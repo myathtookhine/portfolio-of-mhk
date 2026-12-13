@@ -21,14 +21,14 @@ export default function Skills() {
                 data-reveal
                 className="grid grid-cols-1 gap-2 border-b border-line py-5 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-6"
               >
-                <dt className="label pt-1 text-muted">{g.title}</dt>
-                <dd className="leading-7 text-text">{g.items.join(' · ')}</dd>
+                <dt className="item-title text-text">{g.title}</dt>
+                <dd className="leading-7 text-muted">{g.items.join(' · ')}</dd>
               </div>
             ))}
           </dl>
 
           <div>
-            <h3 className="label text-muted">Education &amp; Learning</h3>
+            <h3 className="label text-text">Education &amp; Learning</h3>
             <ul className="mt-4 border-t border-line">
               {education.map((e) => (
                 <li key={e.title} data-reveal className="border-b border-line py-4">
@@ -38,14 +38,14 @@ export default function Skills() {
                       target="_blank"
                       rel="noreferrer"
                       onClick={() => trackEvent('certificate_click', { title: e.title, place: e.place })}
-                      className="inline-flex items-center gap-2 text-text underline decoration-line underline-offset-4 hover:decoration-text"
+                      className="item-title inline-flex items-center gap-2 text-text underline decoration-line underline-offset-4 hover:decoration-text"
                     >
                       {e.title}
                       <Icon name="external" size={12} />
                       <span className="sr-only">(view certificate, opens in a new tab)</span>
                     </a>
                   ) : (
-                    <p className="text-text">{e.title}</p>
+                    <p className="item-title text-text">{e.title}</p>
                   )}
                   <p className="label mt-2 text-muted">
                     {e.place}

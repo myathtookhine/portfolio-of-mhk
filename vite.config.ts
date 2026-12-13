@@ -12,6 +12,8 @@ function caseStudySlugs(root: string) {
   return [...block.matchAll(/^ {4}slug: '([^']+)'/gm)].map((m) => m[1])
 }
 
+const RESUME = 'Myat-Htoo-Khaing-Resume.pdf'
+
 // GitHub Pages only serves real files. Give every route a copy of index.html so
 // it loads with a 200 status (GitHub maps /projects/x to projects/x.html), and
 // use 404.html as the fallback for addresses that don't exist.
@@ -28,7 +30,11 @@ function staticRoutes(): Plugin {
     closeBundle() {
       const index = resolve(outDir, 'index.html')
       copyFileSync(index, resolve(outDir, '404.html'))
+      copyFileSync(index, resolve(outDir, 'design-system.html'))
       mkdirSync(resolve(outDir, 'projects'), { recursive: true })
+      // The resume used to live in cv/: keep that address working for links already sent out.
+      mkdirSync(resolve(outDir, 'cv'), { recursive: true })
+      copyFileSync(resolve(outDir, 'resume', RESUME), resolve(outDir, 'cv', RESUME))
       for (const slug of caseStudySlugs(root)) {
         copyFileSync(index, resolve(outDir, 'projects', `${slug}.html`))
       }

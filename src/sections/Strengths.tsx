@@ -22,7 +22,7 @@ export default function Strengths() {
             >
               <span className="font-display text-4xl leading-none text-accent">0{i + 1}</span>
               <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] xl:gap-10">
-                <h3 className="text-3xl text-text sm:text-4xl">{t(s.title)}</h3>
+                <h3 className="text-2xl text-text">{t(s.title)}</h3>
                 <div>
                   <p className="leading-7 text-muted">{t(s.text)}</p>
                   <div className="mt-5 flex flex-wrap items-center gap-2">

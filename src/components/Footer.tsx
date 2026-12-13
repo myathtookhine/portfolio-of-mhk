@@ -18,11 +18,11 @@ export default function Footer() {
             target="_blank"
             rel="noreferrer"
             onClick={() => trackEvent('contact_click', { channel: 'linkedin', placement: 'footer' })}
-            className="hover:text-text"
+            className="-my-2 py-2 hover:text-text"
           >
             LinkedIn
           </a>
-          <a href="#top" className="hover:text-text">
+          <a href="#top" className="-my-2 py-2 hover:text-text">
             {t(ui.backToTop)} ↑
           </a>
         </div>

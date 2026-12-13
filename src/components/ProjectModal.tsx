@@ -84,7 +84,7 @@ export default function ProjectModal({ project, onClose }: Props) {
                     <dl className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-1">
                       <div>
                         <dt className="label text-muted">Role</dt>
-                        <dd className="mt-1 text-text">{project.role}</dd>
+                        <dd className="mt-1 font-medium text-text">{project.role}</dd>
                       </div>
                       <div>
                         <dt className="label text-muted">Platforms</dt>
@@ -125,6 +125,7 @@ export default function ProjectModal({ project, onClose }: Props) {
                         ))}
                       </div>
                     )}
+                    {project.linkNote && <p className="mt-4 text-sm leading-6 text-muted">{project.linkNote}</p>}
                   </aside>
 
                   <div>

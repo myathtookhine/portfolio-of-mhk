@@ -1,9 +1,10 @@
 import { createContext, useContext } from 'react'
 
-export type Lang = 'en' | 'my'
+export const LANGS = ['en', 'my', 'th'] as const
+export type Lang = (typeof LANGS)[number]
 
-/** Text with a Myanmar translation. Plain strings stay the same in both languages. */
-export type Localized = { en: string; my: string }
+/** Text with Myanmar and Thai translations. Plain strings stay the same in every language. */
+export type Localized = Record<Lang, string>
 export type Text = string | Localized
 
 type LanguageContextValue = {

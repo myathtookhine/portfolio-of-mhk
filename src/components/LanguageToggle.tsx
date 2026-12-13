@@ -4,9 +4,10 @@ import { useLang, type Lang } from '../i18n'
 const OPTIONS: { value: Lang; label: string; name: string }[] = [
   { value: 'en', label: 'EN', name: 'English' },
   { value: 'my', label: 'မြန်မာ', name: 'Myanmar' },
+  { value: 'th', label: 'ไทย', name: 'Thai' },
 ]
 
-/** Two-segment EN | မြန်မာ switch. */
+/** Segmented EN | မြန်မာ | ไทย switch. */
 export default function LanguageToggle() {
   const { lang, setLang } = useLang()
   return (
@@ -22,7 +23,7 @@ export default function LanguageToggle() {
             if (o.value !== lang) trackEvent('language_change', { language: o.value })
             setLang(o.value)
           }}
-          className={`chip label cursor-pointer ${i > 0 ? '-ml-px' : ''} ${o.value === 'my' ? 'tracking-normal normal-case' : ''}`}
+          className={`chip label cursor-pointer ${i > 0 ? '-ml-px' : ''} ${o.value === 'en' ? '' : 'tracking-normal normal-case'}`}
         >
           {o.label}
         </button>

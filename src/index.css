@@ -19,7 +19,36 @@
   unicode-range: U+1000-109F, U+A9E0-A9FF, U+AA60-AA7F;
 }
 
-/* Editorial theme: white page, ink text, hairline rules, one orange accent.
+/* Thai font: Kanit, Thai letters only, so English words keep Instrument Serif / Inter.
+   Declared here rather than in the Google Fonts link because of size-adjust: Kanit
+   draws its letters much smaller than Inter does at the same font size, and this
+   brings the two level without touching the English text. */
+@font-face {
+  font-family: 'Kanit Thai';
+  src: url('https://fonts.gstatic.com/s/kanit/v17/nKKZ-Go6G5tXcraBGwCYdA.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 120%;
+  unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+@font-face {
+  font-family: 'Kanit Thai';
+  src: url('https://fonts.gstatic.com/s/kanit/v17/nKKU-Go6G5tXcr5mOBWzVaF5NQ.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+  size-adjust: 120%;
+  unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+@font-face {
+  font-family: 'Kanit Thai';
+  src: url('https://fonts.gstatic.com/s/kanit/v17/nKKU-Go6G5tXcr5KPxWzVaF5NQ.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+  size-adjust: 120%;
+  unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+/* Editorial theme: white page, ink text, hairline rules, one blue accent.
    Light is the default here; the dark values follow below. */
 @theme {
   /* One cobalt blue for both themes. */
@@ -33,15 +62,17 @@
   --color-surface: #f6f6f4;
   --color-surface-2: #eeeeeb;
   --color-line: #e1e1e3;
-  --color-text: #262933;
-  --color-muted: #6b6e78;
+  /* Titles are near-black and content is a clear step lighter, so the two never
+     read as the same thing. Both pass AA contrast for small text. */
+  --color-text: #14161c;
+  --color-muted: #5a5e69;
 
   /* Headings: Instrument Serif (Myanmar: Myanmar Square).
      Labels, nav and buttons: Inter in small caps-style uppercase.
-     Body copy: Inter (Myanmar: Aka-01). */
-  --font-display: 'Myanmar Square', 'Instrument Serif', 'Times New Roman', Georgia, serif;
-  --font-label: 'Myanmar Square', 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: 'Aka01', 'Inter', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+     Body copy: Inter (Myanmar: Aka-01). Thai is Kanit throughout. */
+  --font-display: 'Myanmar Square', 'Instrument Serif', 'Kanit Thai', 'Times New Roman', Georgia, serif;
+  --font-label: 'Myanmar Square', 'Inter', 'Kanit Thai', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Aka01', 'Inter', 'Kanit Thai', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
 
   --animate-pop: pop 220ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-rise: rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -74,7 +105,7 @@
 
 /* Dark theme: the same editorial layout, inverted. Every colour in the design
    is one of these tokens, so the whole page follows. The primary is
-   deliberately not among them: the brand orange is the same in both.
+   deliberately not among them: the brand blue is the same in both.
    Unlayered on purpose: it has to win over the @theme defaults. */
 :root[data-theme='dark'] {
   --color-accent: #6d8ef0;
@@ -82,8 +113,8 @@
   --color-surface: #18191c;
   --color-surface-2: #202125;
   --color-line: #2c2e33;
-  --color-text: #ecebe8;
-  --color-muted: #9b9da5;
+  --color-text: #f7f6f3;
+  --color-muted: #a6a8b0;
 }
 
 @layer base {
@@ -110,16 +141,26 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-primary);
+    /* Accent, not primary: the brand blue is too dark to see on the dark theme. */
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
   }
 
+  /* Level 1: page and section titles, in the large serif. */
   h1,
-  h2,
-  h3 {
+  h2 {
     font-family: var(--font-display);
     font-weight: 400;
     line-height: 1.05;
+    letter-spacing: -0.015em;
+  }
+  /* Level 2: titles of single items (a project, a job, a step), in bold sans.
+     The serif is too light to stand out from body text at these sizes. */
+  h3,
+  .item-title {
+    font-family: var(--font-label);
+    font-weight: 600;
+    line-height: 1.3;
     letter-spacing: -0.015em;
   }
 
@@ -146,6 +187,11 @@
     line-height: 1.3;
     letter-spacing: 0.1em;
     text-transform: uppercase;
+  }
+  /* A label that heads a list or table. */
+  h3.label {
+    font-size: 12px;
+    font-weight: 600;
   }
 
   .btn {
@@ -228,56 +274,6 @@
     font-size: 10px;
   }
 
-  /* Homepage project images: black and white until hovered or focused. */
-  .mono-image img {
-    filter: grayscale(1) contrast(1.05);
-    transition:
-      filter 600ms ease,
-      transform 600ms ease;
-  }
-  /* A transparent brand-blue layer over the black-and-white image: multiplied,
-     whites turn soft blue and darks stay dark, for a blue monotone. */
-  .mono-image {
-    position: relative;
-  }
-  .mono-image::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--color-primary);
-    opacity: 0.45;
-    mix-blend-mode: multiply;
-    pointer-events: none;
-    transition: opacity 600ms ease;
-  }
-  .group\/card:hover .mono-image img,
-  .group\/card:focus-within .mono-image img,
-  a:focus-visible .mono-image img {
-    filter: none;
-  }
-  .group\/card:hover .mono-image::after,
-  .group\/card:focus-within .mono-image::after,
-  a:focus-visible .mono-image::after {
-    opacity: 0;
-  }
-  /* Touch screens can't hover: the colour comes in shortly after each card
-     scrolls into view (or straight away when reveal-on-scroll is off). */
-  @media (hover: none) {
-    .mono-image img,
-    .mono-image::after {
-      transition-delay: 450ms;
-      transition-duration: 900ms;
-    }
-    .is-revealed .mono-image img,
-    html:not(.reveal-ready) .mono-image img {
-      filter: none;
-    }
-    .is-revealed .mono-image::after,
-    html:not(.reveal-ready) .mono-image::after {
-      opacity: 0;
-    }
-  }
-
   .text-display {
     font-size: clamp(3.25rem, 8.5vw, 7rem);
     line-height: 0.92;
@@ -320,7 +316,7 @@ html.custom-cursor * {
 :root:lang(my) body {
   line-height: 1.9;
 }
-:root:lang(my) :is(h1, h2, h3, h4, .text-section, .font-display) {
+:root:lang(my) :is(h1, h2, h3, h4, .item-title, .text-section, .font-display) {
   line-height: 1.55;
   letter-spacing: normal;
 }
@@ -338,9 +334,36 @@ html.custom-cursor * {
 :root:lang(my) :is([class*='leading-7'], [class*='leading-8'], [class*='leading-9']) {
   line-height: 2;
 }
+
+/* Thai mode (<html lang="th">): vowels and tone marks also sit above and below the
+   letters, though lower than in Myanmar, so it needs a little less height. */
+:root:lang(th) body {
+  line-height: 1.75;
+}
+:root:lang(th) :is(h1, h2, h3, h4, .item-title, .text-section, .font-display) {
+  line-height: 1.35;
+  letter-spacing: normal;
+}
+:root:lang(th) .text-section {
+  font-size: clamp(1.75rem, 3.8vw, 2.75rem);
+}
+:root:lang(th) :is(.label, .btn, .font-label, [class*='tracking-']) {
+  letter-spacing: normal;
+}
+/* The smallest sizes still need a lift on top of the scaled-up font. */
+:root:lang(th) :is(.label, .text-xs) {
+  font-size: 0.8125rem;
+}
+:root:lang(th) :is(h3.label, .btn) {
+  font-size: 0.875rem;
+}
+:root:lang(th) :is([class*='leading-7'], [class*='leading-8'], [class*='leading-9']) {
+  line-height: 1.85;
+}
 /* The hero name stays in English and keeps its tight display leading. */
-:root:lang(my) :is(.text-display, .hero-name) {
+:root:is(:lang(my), :lang(th)) :is(.text-display, .hero-name) {
   line-height: 0.92;
+  letter-spacing: -0.025em;
 }
 
 @media (prefers-reduced-motion: reduce) {
