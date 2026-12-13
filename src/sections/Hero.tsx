@@ -10,7 +10,7 @@ export default function Hero() {
   const { t } = useLang()
 
   return (
-    <section className="border-b border-line px-5 pt-28 pb-14 sm:px-8 lg:px-14 lg:pt-32 lg:pb-16" aria-labelledby="hero-title">
+    <section className="border-b border-line px-5 pt-28 pb-14 sm:px-8 lg:px-14 lg:pt-20 lg:pb-16" aria-labelledby="hero-title">
       {/* A size container, so the name can scale to the column's width and stay on one line. */}
       <div className="@container mx-auto max-w-6xl">
         <AvailabilityBadge className="mb-10 lg:hidden" />
@@ -37,12 +37,12 @@ export default function Hero() {
             {t(ui.hero.explore)} <Icon name="arrowDown" size={14} />
           </Button>
           <Button
-            href={profile.cvUrl}
+            href={profile.resumeUrl}
             variant="outline"
             download
             onClick={() => trackEvent('cv_download', { placement: 'hero' })}
           >
-            {t(ui.hero.downloadCv)} <Icon name="download" size={14} />
+            {t(ui.hero.downloadResume)} <Icon name="download" size={14} />
           </Button>
         </div>
 

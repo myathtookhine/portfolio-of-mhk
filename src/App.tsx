@@ -5,6 +5,7 @@ import Footer from './components/Footer'
 import Navbar from './components/Navbar'
 import RevealManager from './components/RevealManager'
 import ScrollManager from './components/ScrollManager'
+import DesignSystem from './pages/DesignSystem'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 import ProjectDetail from './pages/ProjectDetail'
@@ -31,6 +32,7 @@ function App() {
           <Routes>
             <Route path="/" Component={Home} />
             <Route path="/projects/:slug" Component={ProjectDetail} />
+            <Route path="/design-system" Component={DesignSystem} />
             <Route path="*" Component={NotFound} />
           </Routes>
         </main>

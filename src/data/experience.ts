@@ -9,9 +9,9 @@ export const experience: Experience[] = [
   {
     role: 'Freelance Product Designer',
     company: 'Self-employed',
-    period: '2025 – Present',
+    period: '2026 – Present',
     points: [
-      'Created PonSarYay, my own open-source text-on-image web editor with Burmese font integrations, and used GA4 insights to refine its UX.',
+      'Created PonSarYay, my own open-source text-on-image web editor with Burmese font integrations. 200+ people have used it since February 2026.',
       'Designed a Museum Management System: dashboard, categories, artifact details with multilingual descriptions and voice narration, exhibitions, and a visitor app.',
       'Designed a Gold Shop Management system with a daily gold price board by purity, sales overviews, and a built-in POS.',
       'Designed an E-ticket Management System that runs bus, train, flight and event ticketing from a single operations dashboard.',
@@ -22,15 +22,15 @@ export const experience: Experience[] = [
     company: 'Online Merchant Solutions Co. Ltd.',
     period: '2023 – 2025',
     points: [
-      'Developed functional React prototypes for complex Delivery & Warehouse Logistics web and mobile applications.',
-      'Spearheaded cross-platform UI/UX (Web, Tablet, iOS/Android) for merchant POS and consumer-facing apps for AxtraPOS.',
-      'Redesigned a Smart Electricity Usage management application using HTML, CSS, and Vanilla JS.',
+      'Took Delivery & Warehouse Logistics web and mobile apps from user flows to working React prototypes, and reviewed them with stakeholders, product owners and the PM.',
+      'Spearheaded cross-platform UI/UX (Web, Tablet, iOS/Android) for merchant POS and consumer-facing apps for Axtra POS, from wireframes to usability testing.',
+      'Redesigned a smart energy app in 2 weeks with my manager, working directly with the client.',
     ],
   },
   {
     role: 'Senior UI/UX Designer',
     company: 'Online Merchant Solutions Co. Ltd.',
-    period: '2019 – 2023',
+    period: '2020 – 2023',
     points: [
       'Designed interactive Figma prototypes for an on-demand rider app, mapping intuitive edge-case journeys to prioritize driver focus and safety.',
       'Redesigned legacy Figma screen layouts to resolve fragmented user flows, optimizing task progression across daily booking and guest management systems.',

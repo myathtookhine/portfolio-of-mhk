@@ -1,78 +1,43 @@
-# React + TypeScript + Vite
+# Myat Htoo Khaing — portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The portfolio of Myat Htoo Khaing, a UI/UX and product designer in Bangkok who also writes the front end. It has case
+studies, smaller projects, work experience and a resume, in English, Burmese and Thai.
 
-Currently, two official plugins are available:
+**Live site:** https://myathtookhine.github.io/portfolio-of-mhk/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What is in it
 
-## React Compiler
+- Case studies: Axtra POS, Delivery & Warehouse Logistics, and Smart Energy Management
+- A documented [design system](https://myathtookhine.github.io/portfolio-of-mhk/design-system) for the site itself
+- Light and dark themes, following the time of day until the visitor picks one
+- Keyboard access and reduced-motion support
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Stack
 
-## Expanding the ESLint configuration
+React 19, TypeScript, Vite and Tailwind CSS 4, with React Router. Hosted on GitHub Pages.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Run it
 
 ```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+npm install
+npm run dev      # local development
+npm run build    # type-check and build to dist/
+npm run lint
+npm run deploy   # build and publish to the gh-pages branch
 ```
+
+## Where things are
+
+| Path | What it holds |
+| --- | --- |
+| `src/data` | All text: profile, projects, experience, skills, interface labels |
+| `src/sections` | The sections of the home page |
+| `src/pages` | Home, case study, design system and 404 pages |
+| `src/index.css` | Design tokens, both themes and shared component styles |
+| `public/resume` | The resume PDF |
+
+Text typed as `Localized` needs `en`, `my` and `th`. Each case study in `src/data/projects.ts` gets its own page
+automatically.
 
 ## Analytics (GA4)
 
@@ -95,7 +60,7 @@ Then `npm run deploy`. Rules of the setup, all in [`src/analytics.ts`](src/analy
 
 | Event | Sent when | Params |
 | --- | --- | --- |
-| `cv_download` | résumé PDF download | `placement`: hero, contact |
+| `cv_download` | résumé PDF download | `placement`: nav, hero, contact |
 | `contact_click` | email, phone, LinkedIn, GitHub | `channel`, `placement` |
 | `case_study_click` | featured card or prev/next | `slug`, `placement` |
 | `project_modal_open` | "other project" card | `slug`, `title` |
@@ -104,8 +69,8 @@ Then `npm run deploy`. Rules of the setup, all in [`src/analytics.ts`](src/analy
 | `image_zoom` | screenshot opened in the viewer | `project`, `image` |
 | `nav_click` | navbar or hero CTA | `section`, `placement` |
 | `section_view` | a section is read (once per visit) | `section` |
-| `language_change` | EN ⇄ မြန်မာ switch | `language` |
-| `music_toggle`, `sound_prompt` | music button, "Sound on?" bubble | `action`, `choice` |
+| `language_change` | EN, မြန်မာ, ไทย switch | `language` |
+| `theme_change` | light/dark switch | `theme` |
 
 In GA4, mark `cv_download` and `contact_click` as key events
 (**Admin › Events**) to see them as conversions, and register the params above

@@ -11,22 +11,26 @@ import { caseStudies, otherProjects, type CaseStudy, type OtherProject } from '.
 import { ui } from '../data/ui'
 import { useLang } from '../i18n'
 
-function FeaturedCard({ project, index }: { project: CaseStudy; index: number }) {
+/** `wide` puts the image beside the text, for the card that spans the whole row. */
+function FeaturedCard({ project, index, wide }: { project: CaseStudy; index: number; wide?: boolean }) {
   const { t } = useLang()
   return (
     <Link
       to={`/projects/${project.slug}`}
-      data-reveal className="block h-full"
+      data-reveal
+      className={`block h-full ${wide ? 'md:col-span-2' : ''}`}
       aria-label={`${project.title} case study`}
       onClick={() => trackEvent('case_study_click', { slug: project.slug, placement: 'home_featured' })}
     >
-      <Card interactive className="flex flex-col">
-        <div className="mono-image overflow-hidden border-b border-line">
+      <Card interactive className={`flex flex-col ${wide ? 'lg:grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]' : ''}`}>
+        <div className={`overflow-hidden border-b border-line ${wide ? 'lg:border-r lg:border-b-0' : ''}`}>
           <ImagePlaceholder
             src={project.cover.src}
             alt={project.cover.alt}
             ratio="16 / 10"
-            className="transition-transform duration-500 group-hover/card:scale-[1.03]"
+            className={`transition-transform duration-500 group-hover/card:scale-[1.03] ${wide ? 'lg:h-full' : ''} ${
+              project.coverFromTopLeft ? 'object-top-left' : ''
+            }`}
           />
         </div>
         <div className="flex flex-1 flex-col p-6 sm:p-7">
@@ -39,7 +43,7 @@ function FeaturedCard({ project, index }: { project: CaseStudy; index: number })
               {project.category}
             </span>
           </div>
-          <h3 className="mt-5 text-3xl text-text sm:text-4xl">{project.title}</h3>
+          <h3 className="mt-5 text-2xl text-text">{project.title}</h3>
           <p className="mt-4 flex-1 text-muted">{project.summary}</p>
           <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
             <div className="flex flex-wrap gap-2">
@@ -63,7 +67,7 @@ function ProjectCard({ project, onOpen }: { project: OtherProject; onOpen: () =>
   return (
     <Card interactive className="flex flex-col">
       {/* Wide dashboard screenshots: crop from the top-left to keep the logo and navigation in view. */}
-      <div className="mono-image overflow-hidden border-b border-line">
+      <div className="overflow-hidden border-b border-line">
         <ImagePlaceholder
           src={project.cover}
           alt={`${project.title} preview`}
@@ -75,7 +79,7 @@ function ProjectCard({ project, onOpen }: { project: OtherProject; onOpen: () =>
         <span className="label block truncate text-muted max-sm:tracking-[0.05em]" title={project.category}>
           {project.category}
         </span>
-        <h3 className="mt-3 text-2xl leading-tight text-text">
+        <h3 className="mt-3 text-lg text-text">
           {/* The ::after stretches this button over the whole card, so any click on the card opens the modal. */}
           <button
             type="button"
@@ -101,7 +105,7 @@ function ProjectCard({ project, onOpen }: { project: OtherProject; onOpen: () =>
               onClick={() =>
                 trackEvent('project_link_click', { project: project.title, link: l.label, placement: 'card' })
               }
-              className="label relative z-10 flex items-center gap-2 text-muted hover:text-text"
+              className="label relative z-10 -my-2 flex items-center gap-2 py-2 text-muted hover:text-text"
             >
               {l.label} <Icon name="external" size={12} />
             </a>
@@ -124,7 +128,7 @@ export default function Projects() {
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {caseStudies.map((p, i) => (
-            <FeaturedCard key={p.slug} project={p} index={i} />
+            <FeaturedCard key={p.slug} project={p} index={i} wide={i === 0} />
           ))}
         </div>
 

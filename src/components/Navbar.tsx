@@ -76,7 +76,7 @@ function useActiveSection(enabled: boolean) {
 
 function Wordmark({ onClick }: { onClick?: () => void }) {
   return (
-    <Link to="/" onClick={onClick} className="block" aria-label={`${profile.name}, home`}>
+    <Link to="/" onClick={onClick} className="-my-1 block py-1" aria-label={`${profile.name}, home`}>
       <ScrambleText
         text="MHK"
         className="block font-label text-[22px] leading-none font-semibold text-text hover:text-accent"
@@ -152,13 +152,25 @@ export default function Navbar() {
   return (
     <>
       {/* Desktop: the index stays put on the left while the work scrolls on the right. */}
-      <aside className="hidden border-r border-line lg:sticky lg:top-0 lg:flex lg:h-svh lg:flex-col lg:px-7 lg:py-7">
+      <aside className="hidden border-r border-line lg:sticky lg:top-0 lg:flex lg:h-svh lg:flex-col lg:overflow-y-auto lg:px-7 lg:py-7">
         <Wordmark />
         <nav aria-label="Main" className="mt-14">
           <Index active={active} progress={progress} placement="desktop" />
         </nav>
 
-        <div className="mt-auto space-y-4">
+        <div className="mt-auto space-y-5 pt-8">
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href={profile.resumeUrl}
+              download
+              onClick={() => trackEvent('cv_download', { placement: 'nav' })}
+              className="chip label"
+            >
+              {t(ui.hero.resume)} <Icon name="download" size={12} />
+            </a>
+            <ThemeToggle />
+            <LanguageToggle />
+          </div>
           <AvailabilityBadge />
           <a
             href={`mailto:${profile.contact.email}`}
@@ -170,23 +182,9 @@ export default function Navbar() {
         </div>
       </aside>
 
-      {/* Desktop: theme and language chips, top right. */}
-      <div className="fixed top-6 right-8 z-40 hidden items-center gap-2 lg:flex">
-        <a
-          href={profile.cvUrl}
-          download
-          onClick={() => trackEvent('cv_download', { placement: 'nav' })}
-          className="chip label"
-        >
-          CV <Icon name="download" size={12} />
-        </a>
-        <ThemeToggle />
-        <LanguageToggle />
-      </div>
-
       {/* Phones and tablets: a slim top bar with a full-screen index. */}
       <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg lg:hidden">
-        <div className="flex h-16 items-center justify-between gap-3 px-5 sm:px-8">
+        <div className="flex h-16 items-center justify-between gap-3 px-5 max-[359px]:gap-1 max-[359px]:px-3 sm:px-8">
           <Wordmark onClick={close} />
           <div className="flex items-center gap-2">
             <ThemeToggle />
@@ -223,21 +221,21 @@ export default function Navbar() {
       </header>
 
       {/* Floating call to action, bottom right. It waits until the first screen has been
-          scrolled past, and steps aside once the contact section is on screen. Phones get a
-          small square so it covers as little as possible. */}
+          scrolled past, and steps aside once the contact section is on screen. A small square,
+          so it covers as little as possible; on desktop it fits in the empty page margin. */}
       {pastFirstScreen && active !== 'contact' && !open && (
         <Link
           to={{ pathname: '/', hash: 'contact' }}
           aria-label={t(ui.sections.contact)}
+          title={t(ui.sections.contact)}
           onClick={() => trackEvent('nav_click', { section: 'contact', placement: 'floating_cta' })}
-          className="group fixed right-4 bottom-4 z-40 grid h-12 w-12 animate-pop place-items-center bg-primary text-on-primary transition-colors hover:bg-text hover:text-bg sm:right-6 sm:bottom-6 sm:flex sm:h-24 sm:w-64 sm:flex-col sm:items-stretch sm:justify-between sm:p-4"
+          className="group fixed right-4 bottom-4 z-40 grid h-12 w-12 animate-pop place-items-center bg-primary text-on-primary transition-colors hover:bg-text hover:text-bg lg:right-1"
         >
           <Icon
             name="arrowUpRight"
             size={18}
-            className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:self-end"
+            className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
           />
-          <span className="hidden text-sm font-medium sm:block">{t(ui.sections.contact)}</span>
         </Link>
       )}
     </>

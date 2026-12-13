@@ -54,11 +54,11 @@ export default function ProjectDetail() {
   const facts = [
     { label: 'Role', value: project.role },
     { label: 'Team', value: project.team },
-    { label: 'Duration', value: project.duration },
+    ...(project.duration ? [{ label: 'Duration', value: project.duration }] : []),
   ]
 
   return (
-    <article className="px-5 pt-28 pb-20 sm:px-8 lg:px-14 lg:pt-32">
+    <article className="px-5 pt-28 pb-20 sm:px-8 lg:px-14 lg:pt-20">
       <title>{`${project.title} — ${profile.name}`}</title>
 
       <div className="mx-auto max-w-6xl">
@@ -93,6 +93,7 @@ export default function ProjectDetail() {
               ))}
             </div>
           )}
+          {project.linkNote && <p className="mt-4 max-w-xl text-sm text-muted">{project.linkNote}</p>}
         </header>
 
         {/* Key facts at a glance, as one table row */}
@@ -101,7 +102,7 @@ export default function ProjectDetail() {
             <div key={f.label} className="border-b border-line py-4">
               <dt className="label text-muted">{f.label}</dt>
               {f.value !== null ? (
-                <dd className="mt-2 text-text">{f.value}</dd>
+                <dd className="mt-2 font-medium text-text">{f.value}</dd>
               ) : (
                 <dd className="mt-2 flex flex-wrap gap-2">
                   {project.platforms.map((p) => (
@@ -152,7 +153,7 @@ export default function ProjectDetail() {
                     {i + 1}
                   </span>
                   <div>
-                    <h3 className="text-2xl text-text">{step.title}</h3>
+                    <h3 className="text-lg text-text">{step.title}</h3>
                     <p className="mt-2 leading-7 text-muted">{step.text}</p>
                   </div>
                 </li>
@@ -160,7 +161,20 @@ export default function ProjectDetail() {
             </ol>
           </Chapter>
 
-          <Chapter n={4} title="Outcome">
+          {project.decisions && (
+            <Chapter n={4} title="Design decisions">
+              <dl className="max-w-3xl border-t border-line">
+                {project.decisions.map((d) => (
+                  <div key={d.title} className="border-b border-line py-5">
+                    <dt className="item-title text-lg text-text">{d.title}</dt>
+                    <dd className="mt-2 leading-7 text-muted">{d.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Chapter>
+          )}
+
+          <Chapter n={project.decisions ? 5 : 4} title="Outcome">
             <ul className="grid grid-cols-1 border-t border-line sm:grid-cols-3">
               {project.outcome.map((o, i) => (
                 <li

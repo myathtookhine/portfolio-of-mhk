@@ -22,7 +22,7 @@ export default function Experience() {
                 <p className="label mt-2 text-muted">{job.company}</p>
               </div>
               <div>
-                <h3 className="text-3xl text-text sm:text-4xl">{job.role}</h3>
+                <h3 className="text-2xl text-text">{job.role}</h3>
                 <ul className="mt-5 space-y-2.5">
                   {job.points.map((p) => (
                     <li key={p} className="flex gap-4 text-muted">
