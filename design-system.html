@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/portfolio-of-mhk/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      // Dark 18:00–07:00, unless the visitor picked a theme. Runs before the
+      // first paint, so the page never flashes the wrong one. Kept in step
+      // afterwards by src/components/ThemeProvider.tsx.
+      ;(function () {
+        var theme = 'dark'
+        try {
+          var saved = localStorage.getItem('theme')
+          var hour = new Date().getHours()
+          theme = saved === 'light' || saved === 'dark' ? saved : hour >= 18 || hour < 7 ? 'dark' : 'light'
+        } catch (e) {
+          /* Blocked storage: fall back to dark. */
+        }
+        document.documentElement.dataset.theme = theme
+        // Arm reveal-on-scroll before the first paint, so nothing flashes in and out.
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('reveal-ready')
+        }
+        if (theme === 'dark') {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111214')
+        }
+      })()
+    </script>
+    <meta
+      name="description"
+      content="Myat Htoo Khaing is a product designer who ships in code, with 9+ years in web and product design, including 6+ in UI/UX: POS, logistics, ticketing and merchant products for web and mobile."
+    />
+
+    <!-- Link previews (LinkedIn, Telegram, Viber, X…). Absolute URLs are required. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Myat Htoo Khaing" />
+    <meta property="og:title" content="Myat Htoo Khaing — Product Designer" />
+    <meta
+      property="og:description"
+      content="A product designer who ships in code: complex products made clear, from Figma to production-ready UI."
+    />
+    <meta property="og:url" content="https://myathtookhine.github.io/portfolio-of-mhk/" />
+    <meta property="og:image" content="https://myathtookhine.github.io/portfolio-of-mhk/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Myat Htoo Khaing, Product Designer: the portfolio home page with name, intro and key numbers" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
+    <link rel="preconnect" href="https://www.clarity.ms" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>Myat Htoo Khaing — Product Designer</title>
+    <script type="module" crossorigin src="/portfolio-of-mhk/assets/index-DxDE2Xtc.js"></script>
+    <link rel="stylesheet" crossorigin href="/portfolio-of-mhk/assets/index-CVymfKxu.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
