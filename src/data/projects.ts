@@ -327,7 +327,7 @@ export const otherProjects: OtherProject[] = [
     tags: ['Open source', 'Myanmar typography', 'GA4', 'React'],
     cover: ponsaryayCover,
     coverAlt: 'PonSarYay editor with the font library, image upload canvas and text settings panel',
-    links: [{ label: 'Live site', href: 'https://ponsaryay.infiniteframe.online' }],
+    links: [{ label: 'Live site', href: 'https://ponsaryay.pages.dev' }],
   },
   {
     slug: 'hotel-booking-system',
