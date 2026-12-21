@@ -1,5 +1,5 @@
 import { trackEvent } from '../analytics'
-import AsciiPortrait from '../components/AsciiPortrait'
+import portraitUrl from '../assets/portrait.webp'
 import AvailabilityBadge from '../components/AvailabilityBadge'
 import Button from '../components/Button'
 import Icon from '../components/Icon'
@@ -11,28 +11,28 @@ export default function Hero() {
   const { t } = useLang()
 
   return (
-    <section className="border-b border-line px-5 pt-24 pb-14 sm:px-8 lg:px-14 lg:pt-28 lg:pb-16" aria-labelledby="hero-title">
-      {/* A size container, so the name can scale to the column's width and stay on one line. */}
-      <div className="@container mx-auto max-w-6xl">
+    <section
+      className="border-b border-line px-5 pt-24 pb-14 sm:px-8 lg:px-14 lg:pt-28 lg:pb-16"
+      aria-labelledby="hero-title"
+    >
+      <div className="mx-auto max-w-6xl">
         <AvailabilityBadge className="mb-8" />
 
-        <p data-reveal className="label flex flex-wrap justify-between gap-x-6 gap-y-2 text-muted">
-          <span>{profile.title}</span>
-          <span>
-            {t(profile.location.city)} · {profile.location.timezone}
-          </span>
-        </p>
-        <h1 id="hero-title" data-reveal className="hero-name mt-6 whitespace-nowrap text-text">
-          {profile.firstName} <span className="text-accent italic">{profile.lastName}</span>
-        </h1>
-
-        <div className="mt-8 grid grid-cols-1 items-end gap-10 lg:grid-cols-[minmax(0,1fr)_270px] lg:gap-12 xl:grid-cols-[minmax(0,1fr)_310px]">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_320px]">
           <div>
-            <p data-reveal className="max-w-2xl text-lg leading-relaxed text-muted md:text-xl">
+            <h1
+              id="hero-title"
+              data-reveal
+              className="font-display text-[clamp(2.75rem,5.4vw,4.75rem)] leading-[1.02] tracking-[-0.025em] text-text"
+            >
+              {profile.firstName} <span className="text-accent italic">{profile.lastName}</span>
+            </h1>
+
+            <p data-reveal className="mt-6 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">
               {t(profile.valueProp)}
             </p>
 
-            <div data-reveal className="mt-10 flex flex-wrap gap-3">
+            <div data-reveal className="mt-8 flex flex-wrap gap-3">
               <Button
                 href="#projects"
                 onClick={() => trackEvent('nav_click', { section: 'projects', placement: 'hero_cta' })}
@@ -50,11 +50,20 @@ export default function Hero() {
             </div>
           </div>
 
-          <AsciiPortrait className="mx-auto w-full max-w-[260px] lg:mx-0 lg:max-w-none" />
+          <figure
+            data-reveal
+            className="mx-auto w-full max-w-[260px] border border-line bg-surface p-2 sm:max-w-[280px] lg:mx-0 lg:max-w-none"
+          >
+            <img
+              src={portraitUrl}
+              alt={profile.name}
+              className="aspect-[4/5] w-full object-cover object-top grayscale contrast-105 transition-[filter] duration-300 hover:grayscale-0"
+            />
+          </figure>
         </div>
 
         {/* Key numbers, set out like a data table */}
-        <dl data-reveal className="mt-16 grid grid-cols-1 border-t border-line sm:grid-cols-3">
+        <dl data-reveal className="mt-14 grid grid-cols-1 border-t border-line sm:grid-cols-3">
           {profile.stats.map((s, i) => (
             <div
               key={s.value}
