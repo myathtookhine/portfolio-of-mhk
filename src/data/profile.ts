@@ -68,7 +68,6 @@ export const profile = {
     },
     { label: { en: 'Focus', my: 'အဓိက နယ်ပယ်', th: 'งานที่ถนัด' }, value: 'Enterprise, POS, logistics' },
     { label: { en: 'Platforms', my: 'Platform တွေ', th: 'แพลตฟอร์ม' }, value: 'Web, tablet, iOS, Android & desktop' },
-    { label: 'Stack', value: 'Figma + React / Tailwind' },
     { label: { en: 'Languages', my: 'ဘာသာစကား', th: 'ภาษา' }, value: { en: 'English, Burmese', my: 'အင်္ဂလိပ်၊ မြန်မာ', th: 'อังกฤษ พม่า' } },
   ] as { label: Text; value: Text }[],
   /** Life outside work, shown in About. */
