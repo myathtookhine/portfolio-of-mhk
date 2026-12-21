@@ -30,9 +30,9 @@ export const ui = {
   },
   about: {
     codeNote: {
-      en: 'I work at the intersection of design and code. I design in Figma, then prototype in React and Tailwind, so ideas can be tested early and handed off to developers without surprises.',
-      my: 'ဒီဇိုင်းနဲ့ Code ကြားက ချိတ်ဆက်နေရာမှာ အလုပ်လုပ်ပါတယ်။ Figma နဲ့ ဒီဇိုင်းလုပ်ပြီး React နဲ့ Tailwind နဲ့ Prototype တည်ဆောက်ပါတယ်။ ဒါကြောင့် Idea တွေကို စောစောစမ်းသပ်နိုင်သလို Developer တွေဆီလည်း အဆင်ပြေပြေ လွှဲပေးနိုင်ပါတယ်။',
-      th: 'ทำงานอยู่ตรงกลางระหว่างดีไซน์กับโค้ด ออกแบบใน Figma แล้วทำ Prototype ด้วย React และ Tailwind จึงทดสอบไอเดียได้ตั้งแต่เนิ่น ๆ และส่งต่อให้นักพัฒนาได้อย่างราบรื่น',
+      en: 'I work at the intersection of design and code. I design in Figma, build working products and prototypes in React and Tailwind, and ship end to end—so ideas can be tested early and handed off or launched without surprises.',
+      my: 'ဒီဇိုင်းနဲ့ Code ကြားက ချိတ်ဆက်နေရာမှာ အလုပ်လုပ်ပါတယ်။ Figma နဲ့ ဒီဇိုင်းလုပ်ပြီး React နဲ့ Tailwind သုံးကာ Prototype တင်မက တကယ်သုံးလို့ရတဲ့ Product တွေပါ ကိုယ်တိုင်တည်ဆောက်ပါတယ်။ ဒါကြောင့် Idea တွေကို စောစောစမ်းသပ်နိုင်သလို အစအဆုံး လက်တွေ့ထုတ်ပေးနိုင်ပါတယ်။',
+      th: 'ทำงานอยู่ตรงกลางระหว่างดีไซน์กับโค้ด ออกแบบใน Figma แล้วพัฒนาทั้ง Prototype และผลิตภัณฑ์จริงด้วย React และ Tailwind จึงทดสอบไอเดียได้ตั้งแต่เนิ่น ๆ และส่งมอบหรือเปิดใช้งานจริงได้อย่างราบรื่น',
     },
     hobbies: { en: 'Outside work', my: 'အလုပ်ပြင်ပ ဝါသနာတွေ', th: 'นอกเวลางาน' },
     stats: { en: 'At a glance', my: 'အကျဉ်းချုပ်', th: 'ข้อมูลโดยย่อ' },

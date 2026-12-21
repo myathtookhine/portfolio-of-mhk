@@ -21,9 +21,9 @@ export const profile = {
   subtitle: 'UI/UX Designer & Frontend Developer',
   /** One-line value proposition under the hero title. */
   valueProp: {
-    en: "Product designer with 9+ years turning complex enterprise, POS and logistics products from Figma to shipped React code. I also help founders fix AI-built apps and turn rough ideas into fast, clear prototypes.",
-    my: 'Enterprise၊ POS နဲ့ Logistics Product တွေကို Figma ကနေ React Code အထိ တည်ဆောက်ပေးလာတာ ၉ နှစ်ကျော်ရှိတဲ့ Product Designer ပါ။ AI နဲ့ ဆောက်ထားတဲ့ App တွေကို သုံးရအဆင်ပြေအောင် ပြန်ညှိပေးတာနဲ့ Idea ကနေ မြန်ပြီး ရှင်းလင်းတဲ့ Prototype တွေ လုပ်ပေးတာလည်း ပါပါတယ်။',
-    th: 'Product Designer ที่มีประสบการณ์กว่า 9 ปี ในการเปลี่ยนระบบ Enterprise, POS และโลจิสติกส์ที่ซับซ้อน จาก Figma ไปจนถึงโค้ด React ที่ใช้งานจริง และช่วยผู้ก่อตั้งปรับปรุงแอปที่สร้างด้วย AI รวมถึงเปลี่ยนไอเดียให้เป็น Prototype ที่ใช้ง่ายและเร็ว',
+    en: "Product designer with 9+ years turning complex enterprise, POS and logistics products from Figma into shipped React code. Beyond prototypes, I build real working products end to end—and help founders refine AI-built apps until they feel right.",
+    my: 'Enterprise၊ POS နဲ့ Logistics Product တွေကို Figma ကနေ React Code အထိ တည်ဆောက်ပေးလာတာ ၉ နှစ်ကျော်ရှိတဲ့ Product Designer ပါ။ Prototype အဆင့်တင်မကဘဲ Idea ကနေ တကယ်အသုံးပြုလို့ရတဲ့ Product အစစ်တွေကိုပါ ကိုယ်တိုင်တည်ဆောက်ပေးပြီး AI နဲ့ ဆောက်ထားတဲ့ App တွေကို သုံးရအဆင်ပြေအောင် ပြန်ညှိပေးပါတယ်။',
+    th: 'Product Designer ที่มีประสบการณ์กว่า 9 ปี ในการเปลี่ยนระบบ Enterprise, POS และโลจิสติกส์จาก Figma ไปสู่โค้ด React ที่ใช้งานจริง ไม่ใช่แค่ทำ Prototype แต่สร้างผลิตภัณฑ์จริงแบบครบวงจรได้ด้วยตัวเอง รวมถึงช่วยปรับปรุงแอปที่สร้างด้วย AI ให้ใช้งานได้ลงตัว',
   } as Localized,
   about: {
     en: 'Product designer with 9+ years in web and product design, including 6+ in UI/UX. I have designed POS, logistics, hotel management and merchant products for web and mobile. I work from user flows and wireframes to interactive prototypes, test them, and keep the result consistent with design systems.',
@@ -118,9 +118,9 @@ export const profile = {
     {
       title: { en: 'Design that ships in code', my: 'Code အထိ ရောက်တဲ့ ဒီဇိုင်း', th: 'ดีไซน์ที่ไปถึงโค้ดจริง' },
       text: {
-        en: 'Expert CSS, plus React, TypeScript and Tailwind. I refine UI in the codebase and build working prototypes. At OMS I built the design system directly in code, inside a React + TypeScript + Tailwind admin project.',
-        my: 'CSS ကို ကျွမ်းကျင်စွာ အသုံးပြုနိုင်ပြီး React၊ TypeScript နဲ့ Tailwind လည်း သုံးပါတယ်။ Codebase ထဲမှာ UI ကို တိုက်ရိုက်ညှိပြီး အလုပ်လုပ်တဲ့ Prototype တွေ တည်ဆောက်ပါတယ်။ OMS မှာတော့ React + TypeScript + Tailwind Admin Project ထဲမှာ Design System ကို Code နဲ့ တိုက်ရိုက်တည်ဆောက်ခဲ့ပါတယ်။',
-        th: 'เชี่ยวชาญ CSS และใช้ React, TypeScript และ Tailwind ได้ ปรับ UI ในโค้ดและสร้าง Prototype ที่ใช้งานได้จริง ที่ OMS ได้สร้าง Design System ด้วยโค้ดโดยตรงในโปรเจกต์แอดมินที่ใช้ React + TypeScript + Tailwind',
+        en: 'Expert CSS, plus React, TypeScript and Tailwind. I go beyond prototypes—building real web apps, refining production UI directly in the codebase, and maintaining design systems in code (as I did in React + TypeScript + Tailwind at OMS).',
+        my: 'CSS ကို ကျွမ်းကျင်စွာ အသုံးပြုနိုင်ပြီး React၊ TypeScript နဲ့ Tailwind နဲ့ Prototype တင်မက တကယ်သုံးလို့ရတဲ့ Web App တွေပါ ကိုယ်တိုင်တည်ဆောက်ပါတယ်။ Production codebase ထဲမှာ UI ကို တိုက်ရိုက်ညှိပေးပြီး OMS မှာလည်း Design System ကို Code နဲ့ တိုက်ရိုက်တည်ဆောက်ခဲ့ပါတယ်။',
+        th: 'เชี่ยวชาญ CSS พร้อม React, TypeScript และ Tailwind ไม่ใช่แค่ทำ Prototype แต่สร้างเว็บแอปที่ใช้งานจริง ปรับ UI ในโค้ดโปรดักชันโดยตรง และสร้าง Design System ด้วยโค้ดจริงในโปรเจกต์ที่ OMS',
       },
       proof: [
         { label: 'Design system (this site)', to: '/design-system' },
@@ -128,11 +128,11 @@ export const profile = {
       ],
     },
     {
-      title: { en: 'AI-accelerated prototyping', my: 'AI နဲ့ မြန်မြန် Prototyping', th: 'ทำ Prototype เร็วขึ้นด้วย AI' },
+      title: { en: 'AI-accelerated product building', my: 'AI နဲ့ မြန်မြန် Product တည်ဆောက်ခြင်း', th: 'สร้างผลิตภัณฑ์ได้เร็วขึ้นด้วย AI' },
       text: {
-        en: 'I use AI as a prototyping partner to go from brief to working screens fast: a full app redesign in 2 weeks, accepted by the client.',
-        my: 'AI ကို Prototyping လုပ်ဖော်ကိုင်ဖက်အဖြစ် သုံးပြီး Brief ကနေ အလုပ်လုပ်တဲ့ Screen တွေအထိ မြန်မြန်ရောက်အောင် လုပ်ပါတယ်။ App တစ်ခုလုံးကို ၂ ပတ်အတွင်း Redesign လုပ်ပြီး Client က လက်ခံခဲ့ပါတယ်။',
-        th: 'ใช้ AI เป็นผู้ช่วยทำ Prototype เพื่อเปลี่ยนบรีฟเป็นหน้าจอที่ใช้งานได้อย่างรวดเร็ว เช่น งานรีดีไซน์ทั้งแอปภายใน 2 สัปดาห์ที่ลูกค้าตอบรับ',
+        en: 'I pair design judgment with AI agents to take ideas from brief to working prototypes and shipped products—including a full client-accepted app redesign in 2 weeks and my own live open-source web apps.',
+        my: 'ကိုယ်ပိုင် ဒီဇိုင်းအမြင်နဲ့ AI Agent တွေကို တွဲသုံးပြီး Brief ကနေ Prototype အပြင် တကယ်သုံးလို့ရတဲ့ Product အစစ်တွေအထိ မြန်မြန်တည်ဆောက်ပါတယ်။ ၂ ပတ်အတွင်း Client လက်ခံခဲ့တဲ့ App redesign နဲ့ ကိုယ်တိုင် live ထုတ်ထားတဲ့ open-source web app တွေ ရှိပါတယ်။',
+        th: 'ผสานมุมมองนักออกแบบเข้ากับ AI Agent เพื่อเปลี่ยนบรีฟให้เป็นทั้ง Prototype และผลิตภัณฑ์จริงที่ใช้งานได้รวดเร็ว รวมถึงงานรีดีไซน์ทั้งแอปใน 2 สัปดาห์ที่ลูกค้าตอบรับ และเว็บแอปโอเพนซอร์สที่เปิดใช้งานจริง',
       },
       proof: [{ label: 'Smart Energy', to: '/projects/smart-energy-management' }],
     },
