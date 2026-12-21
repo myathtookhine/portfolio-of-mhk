@@ -15,8 +15,7 @@ function App() {
   useEffect(() => initSmoothScroll(), [])
 
   return (
-    // Desktop: a fixed-width index column on the left, the work on the right.
-    <div id="top" className="min-h-svh lg:grid lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[320px_minmax(0,1fr)]">
+    <div id="top" className="flex min-h-svh flex-col">
       <ScrollManager />
       <RevealManager />
       <a
@@ -27,17 +26,15 @@ function App() {
         Skip to content
       </a>
       <Navbar />
-      <div className="flex min-h-svh min-w-0 flex-col">
-        <main id="main" className="flex-1">
-          <Routes>
-            <Route path="/" Component={Home} />
-            <Route path="/projects/:slug" Component={ProjectDetail} />
-            <Route path="/design-system" Component={DesignSystem} />
-            <Route path="*" Component={NotFound} />
-          </Routes>
-        </main>
-        <Footer />
-      </div>
+      <main id="main" className="flex-1">
+        <Routes>
+          <Route path="/" Component={Home} />
+          <Route path="/projects/:slug" Component={ProjectDetail} />
+          <Route path="/design-system" Component={DesignSystem} />
+          <Route path="*" Component={NotFound} />
+        </Routes>
+      </main>
+      <Footer />
       <CustomCursor />
     </div>
   )
