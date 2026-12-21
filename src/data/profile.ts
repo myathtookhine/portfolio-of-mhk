@@ -31,10 +31,34 @@ export const profile = {
     th: 'Product Designer ที่มีประสบการณ์ด้านเว็บและการออกแบบผลิตภัณฑ์กว่า 9 ปี โดยเป็นงาน UI/UX กว่า 6 ปี เคยออกแบบระบบ POS โลจิสติกส์ ระบบจัดการโรงแรม และระบบสำหรับร้านค้า ทั้งบนเว็บและมือถือ ทำงานตั้งแต่ User Flow และ Wireframe ไปจนถึง Prototype ที่กดใช้งานได้จริง แล้วนำไปทดสอบ โดยใช้ Design System ช่วยให้งานทั้งหมดสอดคล้องกัน',
   } as Localized,
   stats: [
-    { value: '9+', label: { en: 'Years in web & product design', my: 'နှစ် Web နဲ့ Product Design အတွေ့အကြုံ', th: 'ปี ในงานเว็บและ Product Design' } },
-    { value: '5', label: { en: 'Platforms: web, tablet, iOS, Android, desktop', my: 'Platform တွေ: Web, Tablet, iOS, Android, Desktop', th: 'แพลตฟอร์ม: เว็บ แท็บเล็ต iOS Android และเดสก์ท็อป' } },
-    { value: '10+', label: { en: 'Restaurants using Axtra POS', my: 'Axtra POS သုံးနေတဲ့ စားသောက်ဆိုင်တွေ', th: 'ร้านอาหารที่ใช้ Axtra POS' } },
-  ] as { value: string; label: Text }[],
+    {
+      value: '9+',
+      unit: { en: 'Years', my: 'နှစ်', th: 'ปี' },
+      label: {
+        en: 'In web & product design',
+        my: 'Web နဲ့ Product Design အတွေ့အကြုံ',
+        th: 'ในงานเว็บและ Product Design',
+      },
+    },
+    {
+      value: '5',
+      unit: { en: 'Platforms', my: 'Platform', th: 'แพลตฟอร์ม' },
+      label: {
+        en: 'Web, tablet, iOS, Android & desktop',
+        my: 'Web, Tablet, iOS, Android နဲ့ Desktop',
+        th: 'เว็บ แท็บเล็ต iOS Android และเดสก์ท็อป',
+      },
+    },
+    {
+      value: '10+',
+      unit: { en: 'Restaurants', my: 'စားသောက်ဆိုင်', th: 'ร้านอาหาร' },
+      label: {
+        en: 'In Yangon using Axtra POS',
+        my: 'ရန်ကုန်မှာ Axtra POS သုံးနေတဲ့ဆိုင်များ',
+        th: 'ในย่างกุ้งที่ใช้ Axtra POS',
+      },
+    },
+  ] as { value: string; unit: Text; label: Text }[],
   facts: [
     { label: { en: 'Based in', my: 'နေထိုင်ရာ', th: 'ที่อยู่' }, value: { en: 'Bangkok, Thailand', my: 'ဘန်ကောက်၊ ထိုင်းနိုင်ငံ', th: 'กรุงเทพฯ ประเทศไทย' } },
     { label: { en: 'Availability', my: 'လက်ခံတဲ့ အလုပ်ပုံစံ', th: 'รูปแบบงาน' }, value: { en: 'Full-time in Bangkok (on-site or hybrid), or remote', my: 'ဘန်ကောက်မှာ Full-time (On-site ဒါမှမဟုတ် Hybrid)၊ ဒါမှမဟုတ် Remote', th: 'งานประจำในกรุงเทพฯ (เข้าออฟฟิศหรือไฮบริด) หรือรีโมต' } },

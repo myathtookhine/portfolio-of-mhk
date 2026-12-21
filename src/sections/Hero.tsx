@@ -55,11 +55,16 @@ export default function Hero() {
                 i > 0 ? 'sm:border-l sm:pl-6' : ''
               }`}
             >
-              <dt className="sr-only">{t(s.label)}</dt>
+              <dt className="sr-only">
+                {s.value} {t(s.unit)} — {t(s.label)}
+              </dt>
               <dd className="w-20 shrink-0 font-display text-5xl leading-none text-text sm:w-auto sm:text-6xl">
                 {s.value}
               </dd>
-              <dd className="label text-muted sm:mt-3">{t(s.label)}</dd>
+              <dd className="sm:mt-3">
+                <span className="label block text-text">{t(s.unit)}</span>
+                <span className="mt-1 block text-xs leading-relaxed text-muted">{t(s.label)}</span>
+              </dd>
             </div>
           ))}
         </dl>
