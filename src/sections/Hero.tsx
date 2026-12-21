@@ -1,5 +1,4 @@
 import { trackEvent } from '../analytics'
-import portraitUrl from '../assets/portrait.webp'
 import AvailabilityBadge from '../components/AvailabilityBadge'
 import Button from '../components/Button'
 import Icon from '../components/Icon'
@@ -18,48 +17,33 @@ export default function Hero() {
       <div className="mx-auto max-w-6xl">
         <AvailabilityBadge className="mb-8" />
 
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_320px]">
-          <div>
-            <h1
-              id="hero-title"
-              data-reveal
-              className="font-display text-[clamp(2.75rem,5.4vw,4.75rem)] leading-[1.02] tracking-[-0.025em] text-text"
-            >
-              {profile.firstName} <span className="text-accent italic">{profile.lastName}</span>
-            </h1>
+        <h1
+          id="hero-title"
+          data-reveal
+          className="max-w-4xl font-display text-[clamp(3rem,6.4vw,5.5rem)] leading-[1] tracking-[-0.025em] text-text"
+        >
+          {profile.firstName} <span className="text-accent italic">{profile.lastName}</span>
+        </h1>
 
-            <p data-reveal className="mt-6 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">
-              {t(profile.valueProp)}
-            </p>
+        <p data-reveal className="mt-7 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">
+          {t(profile.valueProp)}
+        </p>
 
-            <div data-reveal className="mt-8 flex flex-wrap gap-3">
-              <Button
-                href="#projects"
-                onClick={() => trackEvent('nav_click', { section: 'projects', placement: 'hero_cta' })}
-              >
-                {t(ui.hero.explore)} <Icon name="arrowDown" size={14} />
-              </Button>
-              <Button
-                href={profile.resumeUrl}
-                variant="outline"
-                download
-                onClick={() => trackEvent('cv_download', { placement: 'hero' })}
-              >
-                {t(ui.hero.downloadResume)} <Icon name="download" size={14} />
-              </Button>
-            </div>
-          </div>
-
-          <figure
-            data-reveal
-            className="mx-auto w-full max-w-[260px] border border-line bg-surface p-2 sm:max-w-[280px] lg:mx-0 lg:max-w-none"
+        <div data-reveal className="mt-9 flex flex-wrap gap-3">
+          <Button
+            href="#projects"
+            onClick={() => trackEvent('nav_click', { section: 'projects', placement: 'hero_cta' })}
           >
-            <img
-              src={portraitUrl}
-              alt={profile.name}
-              className="aspect-[4/5] w-full object-cover object-top grayscale contrast-105 transition-[filter] duration-300 hover:grayscale-0"
-            />
-          </figure>
+            {t(ui.hero.explore)} <Icon name="arrowDown" size={14} />
+          </Button>
+          <Button
+            href={profile.resumeUrl}
+            variant="outline"
+            download
+            onClick={() => trackEvent('cv_download', { placement: 'hero' })}
+          >
+            {t(ui.hero.downloadResume)} <Icon name="download" size={14} />
+          </Button>
         </div>
 
         {/* Key numbers, set out like a data table */}
