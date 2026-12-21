@@ -1,4 +1,5 @@
 import { trackEvent } from '../analytics'
+import AsciiPortrait from '../components/AsciiPortrait'
 import AvailabilityBadge from '../components/AvailabilityBadge'
 import Button from '../components/Button'
 import Icon from '../components/Icon'
@@ -25,25 +26,31 @@ export default function Hero() {
           {profile.firstName} <span className="text-accent italic">{profile.lastName}</span>
         </h1>
 
-        <p data-reveal className="mt-8 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">
-          {t(profile.valueProp)}
-        </p>
+        <div className="mt-8 grid grid-cols-1 items-end gap-10 lg:grid-cols-[minmax(0,1fr)_270px] lg:gap-12 xl:grid-cols-[minmax(0,1fr)_310px]">
+          <div>
+            <p data-reveal className="max-w-2xl text-lg leading-relaxed text-muted md:text-xl">
+              {t(profile.valueProp)}
+            </p>
 
-        <div data-reveal className="mt-10 flex flex-wrap gap-3">
-          <Button
-            href="#projects"
-            onClick={() => trackEvent('nav_click', { section: 'projects', placement: 'hero_cta' })}
-          >
-            {t(ui.hero.explore)} <Icon name="arrowDown" size={14} />
-          </Button>
-          <Button
-            href={profile.resumeUrl}
-            variant="outline"
-            download
-            onClick={() => trackEvent('cv_download', { placement: 'hero' })}
-          >
-            {t(ui.hero.downloadResume)} <Icon name="download" size={14} />
-          </Button>
+            <div data-reveal className="mt-10 flex flex-wrap gap-3">
+              <Button
+                href="#projects"
+                onClick={() => trackEvent('nav_click', { section: 'projects', placement: 'hero_cta' })}
+              >
+                {t(ui.hero.explore)} <Icon name="arrowDown" size={14} />
+              </Button>
+              <Button
+                href={profile.resumeUrl}
+                variant="outline"
+                download
+                onClick={() => trackEvent('cv_download', { placement: 'hero' })}
+              >
+                {t(ui.hero.downloadResume)} <Icon name="download" size={14} />
+              </Button>
+            </div>
+          </div>
+
+          <AsciiPortrait className="mx-auto w-full max-w-[260px] lg:mx-0 lg:max-w-none" />
         </div>
 
         {/* Key numbers, set out like a data table */}
