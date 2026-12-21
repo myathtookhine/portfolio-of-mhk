@@ -19,16 +19,18 @@ export default function About() {
                 <p>{t(ui.about.codeNote)}</p>
               </div>
 
-              {/* Life outside work */}
+              {/* Life outside work — compact 3-card bento */}
               <h3 className="label mt-14 text-text">{t(ui.about.hobbies)}</h3>
-              <ul className="mt-4 border-t border-line">
+              <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {profile.hobbies.map((h) => (
-                  <li key={h.icon} data-reveal className="flex gap-5 border-b border-line py-4">
-                    <Icon name={h.icon} size={18} className="mt-1 text-text" />
-                    <p>
-                      <span className="item-title text-text">{t(h.title)}</span>
-                      <span className="text-muted"> — {t(h.text)}</span>
-                    </p>
+                  <li
+                    key={h.icon}
+                    data-reveal
+                    className="flex flex-col border border-line bg-surface p-4 transition-colors hover:border-text"
+                  >
+                    <Icon name={h.icon} size={18} className="text-accent" />
+                    <p className="item-title mt-4 text-sm text-text">{t(h.title)}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-muted">{t(h.text)}</p>
                   </li>
                 ))}
               </ul>

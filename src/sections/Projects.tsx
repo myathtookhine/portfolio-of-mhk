@@ -126,9 +126,11 @@ export default function Projects() {
       <div className="mx-auto max-w-6xl">
         <SectionTitle index="01" title={t(ui.sections.work)} kicker="Work" />
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:items-start">
           {caseStudies.map((p, i) => (
-            <FeaturedCard key={p.slug} project={p} index={i} wide={i === 0} />
+            <div key={p.slug} className={i === 2 ? 'md:mt-14' : i === 0 ? 'md:col-span-2' : ''}>
+              <FeaturedCard project={p} index={i} wide={i === 0} />
+            </div>
           ))}
         </div>
 
