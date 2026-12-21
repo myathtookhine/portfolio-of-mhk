@@ -42,8 +42,7 @@ export const skillGroups = [
       'Tailwind CSS',
       'Bootstrap',
       'Vite',
-      'Svelte (learning)',
-      'Angular (basic)',
+      'Svelte',
     ],
   },
   {
