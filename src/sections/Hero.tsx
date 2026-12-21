@@ -2,7 +2,7 @@ import { trackEvent } from '../analytics'
 import AvailabilityBadge from '../components/AvailabilityBadge'
 import Button from '../components/Button'
 import Icon from '../components/Icon'
-import WorkflowVisual from '../components/WorkflowVisual'
+import ToolsCloud from '../components/ToolsCloud'
 import { profile } from '../data/profile'
 import { ui } from '../data/ui'
 import { useLang } from '../i18n'
@@ -50,7 +50,7 @@ export default function Hero() {
             </div>
           </div>
 
-          <WorkflowVisual className="w-full" />
+          <ToolsCloud className="w-full" />
         </div>
 
         {/* Key numbers, set out like a data table */}
