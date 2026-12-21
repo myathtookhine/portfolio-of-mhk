@@ -8,6 +8,8 @@ import Tag from '../components/Tag'
 import ZoomableImage from '../components/ZoomableImage'
 import { caseStudies } from '../data/projects'
 import { profile } from '../data/profile'
+import { ui } from '../data/ui'
+import { useLang } from '../i18n'
 import NotFound from './NotFound'
 
 /** Numbered section of the case study story: number on the left, content on the right. */
@@ -32,6 +34,7 @@ function Chapter({ n, title, children }: { n: number; title: string; children: R
 
 export default function ProjectDetail() {
   const { slug } = useParams()
+  const { t } = useLang()
   const index = caseStudies.findIndex((p) => p.slug === slug)
   // Open image in the viewer: 0 = cover, 1… = screens.
   const [viewerIndex, setViewerIndex] = useState<number | null>(null)
@@ -44,7 +47,10 @@ export default function ProjectDetail() {
   const project = caseStudies[index]
   const prev = caseStudies[(index - 1 + caseStudies.length) % caseStudies.length]
   const next = caseStudies[(index + 1) % caseStudies.length]
-  const viewerImages = [project.cover, ...project.images]
+  const viewerImages = [
+    { src: project.cover.src, alt: t(project.cover.alt) },
+    ...project.images.map((img) => ({ src: img.src, alt: t(img.alt) })),
+  ]
 
   const openViewer = (i: number) => {
     setViewerIndex(i)
@@ -52,9 +58,9 @@ export default function ProjectDetail() {
   }
 
   const facts = [
-    { label: 'Role', value: project.role },
-    { label: 'Team', value: project.team },
-    ...(project.duration ? [{ label: 'Duration', value: project.duration }] : []),
+    { label: t(ui.projectDetail.role), value: t(project.role) },
+    { label: t(ui.projectDetail.team), value: t(project.team) },
+    ...(project.duration ? [{ label: t(ui.projectDetail.duration), value: t(project.duration) }] : []),
   ]
 
   return (
@@ -66,17 +72,20 @@ export default function ProjectDetail() {
           to={{ pathname: '/', hash: 'projects' }}
           className="label inline-flex items-center gap-2 text-muted hover:text-text"
         >
-          <Icon name="arrowLeft" size={14} /> All projects
+          <Icon name="arrowLeft" size={14} /> {t(ui.projectDetail.allProjects)}
         </Link>
 
         <header data-reveal className="mt-10">
           <p className="label text-muted">
-            <span className="text-accent">Case study {String(index + 1).padStart(2, '0')}</span> · {project.category}
+            <span className="text-accent">
+              {t(ui.projectDetail.caseStudy)} {String(index + 1).padStart(2, '0')}
+            </span>{' '}
+            · {t(project.category)}
           </p>
           <h1 className="mt-6 text-[clamp(2.75rem,6.5vw,5.5rem)] leading-[0.95] tracking-[-0.025em] text-text">
             {project.title}
           </h1>
-          <p className="mt-8 max-w-3xl text-lg leading-8 text-muted md:text-xl md:leading-9">{project.summary}</p>
+          <p className="mt-8 max-w-3xl text-lg leading-8 text-muted md:text-xl md:leading-9">{t(project.summary)}</p>
           {project.links.length > 0 && (
             <div className="mt-8 flex flex-wrap gap-3">
               {project.links.map((l) => (
@@ -85,20 +94,20 @@ export default function ProjectDetail() {
                   href={l.href}
                   external
                   onClick={() =>
-                    trackEvent('project_link_click', { project: project.title, link: l.label, placement: 'detail' })
+                    trackEvent('project_link_click', { project: project.title, link: t(l.label), placement: 'detail' })
                   }
                 >
-                  {l.label} <Icon name="external" size={14} />
+                  {t(l.label)} <Icon name="external" size={14} />
                 </Button>
               ))}
             </div>
           )}
-          {project.linkNote && <p className="mt-4 max-w-xl text-sm text-muted">{project.linkNote}</p>}
+          {project.linkNote && <p className="mt-4 max-w-xl text-sm text-muted">{t(project.linkNote)}</p>}
         </header>
 
         {/* Key facts at a glance, as one table row */}
         <dl data-reveal className="mt-12 grid grid-cols-1 gap-x-8 border-t border-line sm:grid-cols-2 lg:grid-cols-4">
-          {[...facts, { label: 'Platforms', value: null }].map((f) => (
+          {[...facts, { label: t(ui.projectDetail.platforms), value: null }].map((f) => (
             <div key={f.label} className="border-b border-line py-4">
               <dt className="label text-muted">{f.label}</dt>
               {f.value !== null ? (
@@ -117,7 +126,7 @@ export default function ProjectDetail() {
         <div data-reveal className="mt-10 border border-line bg-surface p-3 sm:p-4">
           <ZoomableImage
             src={project.cover.src}
-            alt={project.cover.alt}
+            alt={t(project.cover.alt)}
             natural
             loading="eager"
             onOpen={() => openViewer(0)}
@@ -126,35 +135,35 @@ export default function ProjectDetail() {
 
         {/* The story: challenge → role → process → outcome */}
         <div className="mt-20 space-y-16 md:space-y-20">
-          <Chapter n={1} title="The challenge">
+          <Chapter n={1} title={t(ui.projectDetail.challenge)}>
             <div className="max-w-3xl space-y-5 text-lg leading-8 text-muted">
-              {project.challenge.map((p) => (
-                <p key={p}>{p}</p>
+              {project.challenge.map((p, i) => (
+                <p key={i}>{t(p)}</p>
               ))}
             </div>
           </Chapter>
 
-          <Chapter n={2} title="My role">
+          <Chapter n={2} title={t(ui.projectDetail.myRole)}>
             <ul className="max-w-3xl space-y-3">
-              {project.responsibilities.map((r) => (
-                <li key={r} className="flex gap-4 text-lg text-muted">
+              {project.responsibilities.map((r, i) => (
+                <li key={i} className="flex gap-4 text-lg text-muted">
                   <span aria-hidden="true" className="mt-[0.85em] h-px w-3 shrink-0 bg-muted" />
-                  <span>{r}</span>
+                  <span>{t(r)}</span>
                 </li>
               ))}
             </ul>
           </Chapter>
 
-          <Chapter n={3} title="Process">
+          <Chapter n={3} title={t(ui.projectDetail.process)}>
             <ol className="max-w-3xl border-t border-line">
               {project.process.map((step, i) => (
-                <li key={step.title} className="grid grid-cols-[40px_minmax(0,1fr)] gap-4 border-b border-line py-5">
+                <li key={i} className="grid grid-cols-[40px_minmax(0,1fr)] gap-4 border-b border-line py-5">
                   <span aria-hidden="true" className="font-display text-2xl leading-none text-accent">
                     {i + 1}
                   </span>
                   <div>
-                    <h3 className="text-lg text-text">{step.title}</h3>
-                    <p className="mt-2 leading-7 text-muted">{step.text}</p>
+                    <h3 className="text-lg text-text">{t(step.title)}</h3>
+                    <p className="mt-2 leading-7 text-muted">{t(step.text)}</p>
                   </div>
                 </li>
               ))}
@@ -162,32 +171,32 @@ export default function ProjectDetail() {
           </Chapter>
 
           {project.decisions && (
-            <Chapter n={4} title="Design decisions">
+            <Chapter n={4} title={t(ui.projectDetail.decisions)}>
               <dl className="max-w-3xl border-t border-line">
-                {project.decisions.map((d) => (
-                  <div key={d.title} className="border-b border-line py-5">
-                    <dt className="item-title text-lg text-text">{d.title}</dt>
-                    <dd className="mt-2 leading-7 text-muted">{d.text}</dd>
+                {project.decisions.map((d, i) => (
+                  <div key={i} className="border-b border-line py-5">
+                    <dt className="item-title text-lg text-text">{t(d.title)}</dt>
+                    <dd className="mt-2 leading-7 text-muted">{t(d.text)}</dd>
                   </div>
                 ))}
               </dl>
             </Chapter>
           )}
 
-          <Chapter n={project.decisions ? 5 : 4} title="Outcome">
+          <Chapter n={project.decisions ? 5 : 4} title={t(ui.projectDetail.outcome)}>
             <ul className="grid grid-cols-1 border-t border-line sm:grid-cols-3">
               {project.outcome.map((o, i) => (
                 <li
-                  key={o}
+                  key={i}
                   className={`border-b border-line py-5 sm:border-b-0 sm:pr-6 ${i > 0 ? 'sm:border-l sm:pl-6' : ''}`}
                 >
-                  <span className="font-display text-2xl leading-snug text-text">{o}</span>
+                  <span className="font-display text-2xl leading-snug text-text">{t(o)}</span>
                 </li>
               ))}
             </ul>
             <div className="mt-8 flex flex-wrap gap-2">
-              {project.tags.map((t) => (
-                <Tag key={t}>{t}</Tag>
+              {project.tags.map((tag) => (
+                <Tag key={tag}>{tag}</Tag>
               ))}
             </div>
           </Chapter>
@@ -195,7 +204,7 @@ export default function ProjectDetail() {
 
         <section className="mt-24" aria-labelledby="gallery-title">
           <h2 id="gallery-title" className="label flex items-center gap-4 font-label text-text">
-            Screens
+            {t(ui.projectDetail.screens)}
             <span className="h-px flex-1 bg-line" aria-hidden="true" />
           </h2>
           <ul className={`mt-8 grid grid-cols-1 gap-8 ${project.galleryColumns === 1 ? '' : 'md:grid-cols-2'}`}>
@@ -203,11 +212,11 @@ export default function ProjectDetail() {
               <li key={img.src} data-reveal>
                 <figure>
                   <div className="border border-line">
-                    <ZoomableImage src={img.src} alt={img.alt} natural onOpen={() => openViewer(i + 1)} />
+                    <ZoomableImage src={img.src} alt={t(img.alt)} natural onOpen={() => openViewer(i + 1)} />
                   </div>
                   <figcaption className="mt-3 flex gap-4 text-sm text-muted">
-                    <span className="label pt-0.5 text-text">0{i + 1}</span>
-                    {img.alt}
+                    <span className="label pt-0.5 text-text">{String(i + 1).padStart(2, '0')}</span>
+                    {t(img.alt)}
                   </figcaption>
                 </figure>
               </li>
@@ -215,7 +224,11 @@ export default function ProjectDetail() {
           </ul>
         </section>
 
-        <nav data-reveal className="mt-24 grid grid-cols-1 gap-8 border-t border-line pt-10 sm:grid-cols-2" aria-label="More projects">
+        <nav
+          data-reveal
+          className="mt-24 grid grid-cols-1 gap-8 border-t border-line pt-10 sm:grid-cols-2"
+          aria-label={t(ui.projectDetail.moreProjects)}
+        >
           {prev.slug !== next.slug ? (
             <Link
               to={`/projects/${prev.slug}`}
@@ -223,7 +236,7 @@ export default function ProjectDetail() {
               onClick={() => trackEvent('case_study_click', { slug: prev.slug, placement: 'detail_nav' })}
             >
               <span className="label flex items-center gap-2 text-muted">
-                <Icon name="arrowLeft" size={12} /> Previous
+                <Icon name="arrowLeft" size={12} /> {t(ui.projectDetail.previous)}
               </span>
               <span className="mt-3 block font-display text-3xl leading-tight text-text group-hover:text-accent sm:text-4xl">
                 {prev.title}
@@ -238,7 +251,7 @@ export default function ProjectDetail() {
             onClick={() => trackEvent('case_study_click', { slug: next.slug, placement: 'detail_nav' })}
           >
             <span className="label flex items-center gap-2 text-muted sm:justify-end">
-              Next <Icon name="arrowRight" size={12} />
+              {t(ui.projectDetail.next)} <Icon name="arrowRight" size={12} />
             </span>
             <span className="mt-3 block font-display text-3xl leading-tight text-text group-hover:text-accent sm:text-4xl">
               {next.title}

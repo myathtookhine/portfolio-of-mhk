@@ -21,9 +21,9 @@ export const profile = {
   subtitle: 'UI/UX Designer & Frontend Developer',
   /** One-line value proposition under the hero title. */
   valueProp: {
-    en: "Built an app with AI, but it doesn't feel right? I'm a product designer who fixes that: from sketches and ideas to easy, fast prototypes and real apps, using AI agents and my own design judgment.",
-    my: 'AI နဲ့ App ဆောက်ထားပေမယ့် သုံးရတာ အဆင်မပြေသေးဘူးလား။ အဲဒါကို ပြင်ပေးတဲ့ Product Designer တစ်ယောက်ပါ။ Sketch နဲ့ Idea ကနေ သုံးရလွယ်ပြီး မြန်တဲ့ Prototype နဲ့ App အစစ်အထိ AI Agent တွေရယ်၊ ကိုယ်ပိုင် ဒီဇိုင်းအမြင်ရယ်နဲ့ လုပ်ပေးပါတယ်။',
-    th: 'สร้างแอปด้วย AI แล้ว แต่ยังใช้งานไม่ลงตัวใช่ไหม Product Designer คนนี้ช่วยแก้ให้ได้ ตั้งแต่สเก็ตช์และไอเดีย ไปจนถึง Prototype และแอปจริงที่ใช้ง่ายและเร็ว ด้วย AI Agent และมุมมองของนักออกแบบ',
+    en: "Product designer with 9+ years turning complex enterprise, POS and logistics products from Figma to shipped React code. I also help founders fix AI-built apps and turn rough ideas into fast, clear prototypes.",
+    my: 'Enterprise၊ POS နဲ့ Logistics Product တွေကို Figma ကနေ React Code အထိ တည်ဆောက်ပေးလာတာ ၉ နှစ်ကျော်ရှိတဲ့ Product Designer ပါ။ AI နဲ့ ဆောက်ထားတဲ့ App တွေကို သုံးရအဆင်ပြေအောင် ပြန်ညှိပေးတာနဲ့ Idea ကနေ မြန်ပြီး ရှင်းလင်းတဲ့ Prototype တွေ လုပ်ပေးတာလည်း ပါပါတယ်။',
+    th: 'Product Designer ที่มีประสบการณ์กว่า 9 ปี ในการเปลี่ยนระบบ Enterprise, POS และโลจิสติกส์ที่ซับซ้อน จาก Figma ไปจนถึงโค้ด React ที่ใช้งานจริง และช่วยผู้ก่อตั้งปรับปรุงแอปที่สร้างด้วย AI รวมถึงเปลี่ยนไอเดียให้เป็น Prototype ที่ใช้ง่ายและเร็ว',
   } as Localized,
   about: {
     en: 'Product designer with 9+ years in web and product design, including 6+ in UI/UX. I have designed POS, logistics, hotel management and merchant products for web and mobile. I work from user flows and wireframes to interactive prototypes, test them, and keep the result consistent with design systems.',

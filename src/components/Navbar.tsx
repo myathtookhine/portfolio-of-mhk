@@ -232,9 +232,9 @@ export default function Navbar() {
           className="group fixed right-4 bottom-4 z-40 grid h-12 w-12 animate-pop place-items-center bg-primary text-on-primary transition-colors hover:bg-text hover:text-bg lg:right-1"
         >
           <Icon
-            name="arrowUpRight"
+            name="mail"
             size={18}
-            className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            className="transition-transform group-hover:scale-105"
           />
         </Link>
       )}

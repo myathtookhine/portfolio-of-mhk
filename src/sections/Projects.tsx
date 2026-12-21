@@ -26,7 +26,7 @@ function FeaturedCard({ project, index, wide }: { project: CaseStudy; index: num
         <div className={`overflow-hidden border-b border-line ${wide ? 'lg:border-r lg:border-b-0' : ''}`}>
           <ImagePlaceholder
             src={project.cover.src}
-            alt={project.cover.alt}
+            alt={t(project.cover.alt)}
             ratio="16 / 10"
             className={`transition-transform duration-500 group-hover/card:scale-[1.03] ${wide ? 'lg:h-full' : ''} ${
               project.coverFromTopLeft ? 'object-top-left' : ''
@@ -39,12 +39,12 @@ function FeaturedCard({ project, index, wide }: { project: CaseStudy; index: num
             <span className="shrink-0 whitespace-nowrap text-accent">
               <span className="max-sm:sr-only">Featured · </span>0{index + 1}
             </span>
-            <span className="min-w-0 truncate" title={project.category}>
-              {project.category}
+            <span className="min-w-0 truncate" title={t(project.category)}>
+              {t(project.category)}
             </span>
           </div>
           <h3 className="mt-5 text-2xl text-text">{project.title}</h3>
-          <p className="mt-4 flex-1 text-muted">{project.summary}</p>
+          <p className="mt-4 flex-1 text-muted">{t(project.summary)}</p>
           <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
             <div className="flex flex-wrap gap-2">
               {project.platforms.map((p) => (
@@ -76,8 +76,8 @@ function ProjectCard({ project, onOpen }: { project: OtherProject; onOpen: () =>
         />
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <span className="label block truncate text-muted max-sm:tracking-[0.05em]" title={project.category}>
-          {project.category}
+        <span className="label block truncate text-muted max-sm:tracking-[0.05em]" title={t(project.category)}>
+          {t(project.category)}
         </span>
         <h3 className="mt-3 text-lg text-text">
           {/* The ::after stretches this button over the whole card, so any click on the card opens the modal. */}
@@ -85,12 +85,12 @@ function ProjectCard({ project, onOpen }: { project: OtherProject; onOpen: () =>
             type="button"
             onClick={onOpen}
             aria-haspopup="dialog"
-            className="cursor-pointer text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-primary"
+            className="cursor-pointer text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-accent"
           >
             {project.title}
           </button>
         </h3>
-        <p className="mt-3 flex-1 text-sm leading-6 text-muted">{project.summary}</p>
+        <p className="mt-3 flex-1 text-sm leading-6 text-muted">{t(project.summary)}</p>
         <div className="mt-5 flex flex-wrap items-center gap-5 border-t border-line pt-4">
           <span aria-hidden="true" className="label flex items-center gap-2 text-text">
             {t(ui.projects.details)} <Icon name="arrowRight" size={12} />
@@ -103,11 +103,11 @@ function ProjectCard({ project, onOpen }: { project: OtherProject; onOpen: () =>
               target="_blank"
               rel="noreferrer"
               onClick={() =>
-                trackEvent('project_link_click', { project: project.title, link: l.label, placement: 'card' })
+                trackEvent('project_link_click', { project: project.title, link: t(l.label), placement: 'card' })
               }
               className="label relative z-10 -my-2 flex items-center gap-2 py-2 text-muted hover:text-text"
             >
-              {l.label} <Icon name="external" size={12} />
+              {t(l.label)} <Icon name="external" size={12} />
             </a>
           ))}
         </div>
