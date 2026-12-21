@@ -2,6 +2,7 @@ import { trackEvent } from '../analytics'
 import AvailabilityBadge from '../components/AvailabilityBadge'
 import Button from '../components/Button'
 import Icon from '../components/Icon'
+import WorkflowVisual from '../components/WorkflowVisual'
 import { profile } from '../data/profile'
 import { ui } from '../data/ui'
 import { useLang } from '../i18n'
@@ -17,33 +18,39 @@ export default function Hero() {
       <div className="mx-auto max-w-6xl">
         <AvailabilityBadge className="mb-8" />
 
-        <h1
-          id="hero-title"
-          data-reveal
-          className="max-w-4xl font-display text-[clamp(3rem,6.4vw,5.5rem)] leading-[1] tracking-[-0.025em] text-text"
-        >
-          {profile.firstName} <span className="text-accent italic">{profile.lastName}</span>
-        </h1>
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_390px]">
+          <div>
+            <h1
+              id="hero-title"
+              data-reveal
+              className="font-display text-[clamp(3rem,6vw,5.25rem)] leading-[1] tracking-[-0.025em] text-text"
+            >
+              {profile.firstName} <span className="text-accent italic">{profile.lastName}</span>
+            </h1>
 
-        <p data-reveal className="mt-7 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">
-          {t(profile.valueProp)}
-        </p>
+            <p data-reveal className="mt-7 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">
+              {t(profile.valueProp)}
+            </p>
 
-        <div data-reveal className="mt-9 flex flex-wrap gap-3">
-          <Button
-            href="#projects"
-            onClick={() => trackEvent('nav_click', { section: 'projects', placement: 'hero_cta' })}
-          >
-            {t(ui.hero.explore)} <Icon name="arrowDown" size={14} />
-          </Button>
-          <Button
-            href={profile.resumeUrl}
-            variant="outline"
-            download
-            onClick={() => trackEvent('cv_download', { placement: 'hero' })}
-          >
-            {t(ui.hero.downloadResume)} <Icon name="download" size={14} />
-          </Button>
+            <div data-reveal className="mt-9 flex flex-wrap gap-3">
+              <Button
+                href="#projects"
+                onClick={() => trackEvent('nav_click', { section: 'projects', placement: 'hero_cta' })}
+              >
+                {t(ui.hero.explore)} <Icon name="arrowDown" size={14} />
+              </Button>
+              <Button
+                href={profile.resumeUrl}
+                variant="outline"
+                download
+                onClick={() => trackEvent('cv_download', { placement: 'hero' })}
+              >
+                {t(ui.hero.downloadResume)} <Icon name="download" size={14} />
+              </Button>
+            </div>
+          </div>
+
+          <WorkflowVisual className="w-full" />
         </div>
 
         {/* Key numbers, set out like a data table */}
