@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 
 /** Delay between elements that come into view together, so they cascade. */
-const STAGGER_MS = 90
+const STAGGER_MS = 65
 
 /**
  * Reveal on scroll: every [data-reveal] element fades and rises into place the
@@ -32,7 +32,15 @@ export default function RevealManager() {
       document.querySelectorAll('[data-reveal]:not(.is-revealed)').forEach((el) => observer.observe(el))
     observeNew()
 
-    const mutations = new MutationObserver(observeNew)
+    const mutations = new MutationObserver((records) => {
+      const hasReveal = records.some((r) =>
+        Array.from(r.addedNodes).some(
+          (n) =>
+            n instanceof Element && (n.matches('[data-reveal]:not(.is-revealed)') || n.querySelector('[data-reveal]:not(.is-revealed)') !== null),
+        ),
+      )
+      if (hasReveal) observeNew()
+    })
     mutations.observe(document.body, { childList: true, subtree: true })
 
     return () => {

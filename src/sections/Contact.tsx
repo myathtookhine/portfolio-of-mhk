@@ -29,7 +29,7 @@ export default function Contact() {
             <span className="text-accent">.</span>
           </h2>
           <p data-reveal className="mt-8 max-w-md text-lg leading-8 text-muted">{t(ui.contact.intro)}</p>
-          <p className="mt-5 flex max-w-md gap-3 text-sm leading-7 text-muted">
+          <p data-reveal className="mt-5 flex max-w-md gap-3 text-sm leading-7 text-muted">
             <Icon name="pin" size={16} className="mt-1 text-text" />
             <span>{t(profile.location.contactLine)}</span>
           </p>

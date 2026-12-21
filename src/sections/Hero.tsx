@@ -59,7 +59,7 @@ export default function Hero() {
               <dd className="w-20 shrink-0 font-display text-5xl leading-none text-text sm:w-auto sm:text-6xl">
                 {s.value}
               </dd>
-              <dd className="label mt-3 text-muted">{t(s.label)}</dd>
+              <dd className="label text-muted sm:mt-3">{t(s.label)}</dd>
             </div>
           ))}
         </dl>

@@ -34,6 +34,7 @@ export default function CustomCursor() {
     let last = 0
 
     const render = (now: number) => {
+      frame = 0
       const dt = last ? Math.min(now - last, 64) : 16.7
       last = now
       const ease = 1 - (1 - FOLLOW) ** (dt / 16.7)
@@ -44,12 +45,24 @@ export default function CustomCursor() {
       const active = inside && !modal
       root.classList.toggle('custom-cursor', active)
 
+      const targetScale = active && hovering ? 1 : 0.2
+      scale += (targetScale - scale) * ease
+
       dot.style.transform = `translate3d(${cx - 4}px, ${cy - 4}px, 0)`
       dot.style.opacity = active && !hovering ? '1' : '0'
-      scale += ((active && hovering ? 1 : 0.2) - scale) * ease
       badge.style.transform = `translate3d(${cx - 12}px, ${cy - 12}px, 0) scale(${scale})`
       badge.style.opacity = active && hovering ? '1' : '0'
-      frame = requestAnimationFrame(render)
+
+      const settled = Math.abs(x - cx) < 0.1 && Math.abs(y - cy) < 0.1 && Math.abs(targetScale - scale) < 0.005
+      if (!settled) {
+        frame = requestAnimationFrame(render)
+      } else {
+        last = 0
+      }
+    }
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(render)
     }
 
     const onMove = (e: PointerEvent) => {
@@ -63,17 +76,23 @@ export default function CustomCursor() {
         inside = true
       }
       hovering = (e.target as Element).closest?.(INTERACTIVE) != null
+      schedule()
     }
     const onLeave = () => {
       inside = false
+      schedule()
     }
+
+    const modalObserver = new MutationObserver(schedule)
+    modalObserver.observe(document.body, { attributes: true, attributeFilter: ['open'], subtree: true })
 
     window.addEventListener('pointermove', onMove, { passive: true })
     document.documentElement.addEventListener('pointerleave', onLeave)
-    frame = requestAnimationFrame(render)
+    schedule()
 
     return () => {
-      cancelAnimationFrame(frame)
+      if (frame) cancelAnimationFrame(frame)
+      modalObserver.disconnect()
       window.removeEventListener('pointermove', onMove)
       document.documentElement.removeEventListener('pointerleave', onLeave)
       root.classList.remove('custom-cursor')
