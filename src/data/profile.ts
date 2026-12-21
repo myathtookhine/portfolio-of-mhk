@@ -32,7 +32,7 @@ export const profile = {
   } as Localized,
   stats: [
     { value: '9+', label: { en: 'Years in web & product design', my: 'နှစ် Web နဲ့ Product Design အတွေ့အကြုံ', th: 'ปี ในงานเว็บและ Product Design' } },
-    { value: '4', label: { en: 'Platforms: web, tablet, iOS, Android', my: 'Platform တွေ: Web, Tablet, iOS, Android', th: 'แพลตฟอร์ม: เว็บ แท็บเล็ต iOS และ Android' } },
+    { value: '5', label: { en: 'Platforms: web, tablet, iOS, Android, desktop', my: 'Platform တွေ: Web, Tablet, iOS, Android, Desktop', th: 'แพลตฟอร์ม: เว็บ แท็บเล็ต iOS Android และเดสก์ท็อป' } },
     { value: '10+', label: { en: 'Restaurants using Axtra POS', my: 'Axtra POS သုံးနေတဲ့ စားသောက်ဆိုင်တွေ', th: 'ร้านอาหารที่ใช้ Axtra POS' } },
   ] as { value: string; label: Text }[],
   facts: [
@@ -43,7 +43,7 @@ export const profile = {
       value: { en: 'GMT+7 · Flexible hours for international teams', my: 'GMT+7 · နိုင်ငံတကာ Team တွေအတွက် အချိန်ညှိနိုင်ပါတယ်', th: 'GMT+7 · ปรับเวลาให้เข้ากับทีมต่างประเทศได้' },
     },
     { label: { en: 'Focus', my: 'အဓိက နယ်ပယ်', th: 'งานที่ถนัด' }, value: 'Enterprise, POS, logistics' },
-    { label: { en: 'Platforms', my: 'Platform တွေ', th: 'แพลตฟอร์ม' }, value: 'Web, tablet, iOS & Android' },
+    { label: { en: 'Platforms', my: 'Platform တွေ', th: 'แพลตฟอร์ม' }, value: 'Web, tablet, iOS, Android & desktop' },
     { label: 'Stack', value: 'Figma + React / Tailwind' },
     { label: { en: 'Languages', my: 'ဘာသာစကား', th: 'ภาษา' }, value: { en: 'English, Burmese', my: 'အင်္ဂလိပ်၊ မြန်မာ', th: 'อังกฤษ พม่า' } },
   ] as { label: Text; value: Text }[],
