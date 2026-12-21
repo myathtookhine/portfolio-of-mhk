@@ -27,7 +27,7 @@ export const profile = {
   } as Localized,
   about: {
     en: 'Product designer with 9+ years in web and product design, including 6+ in UI/UX. I have designed POS, logistics, hotel management and merchant products for web and mobile. I work from user flows and wireframes to interactive prototypes, test them, and keep the result consistent with design systems.',
-    my: 'Web နဲ့ Product Design မှာ ၉ နှစ်ကျော် အတွေ့အကြုံရှိပြီး အဲဒီထဲက ၆ နှစ်ကျော်က UI/UX ပါ။ POS၊ Logistics၊ Hotel Management နဲ့ Merchant Product တွေကို Web နဲ့ Mobile အတွက် ဒီဇိုင်းလုပ်ခဲ့ပါတယ်။ User Flow နဲ့ Wireframe ကနေ စပြီး Interactive Prototype တည်ဆောက်၊ စမ်းသပ်ပြီး Design System နဲ့ တစ်ပြေးညီဖြစ်အောင် ထိန်းပါတယ်။',
+    my: 'Web နဲ့ Product Design မှာ ၉ နှစ်ကျော် အတွေ့အကြုံရှိပြီး အဲဒီထဲက ၆ နှစ်ကျော်က UI/UX ပါ။ POS၊ Logistics၊ Hotel Management နဲ့ Merchant Product တွေကို Web နဲ့ Mobile အတွက် ဒီဇိုင်းလုပ်ခဲ့ပါတယ်။ User Flow နဲ့ Wireframe ကနေ စပြီး Interactive Prototype တည်ဆောက်၊ စမ်းသပ်ပြီး Design System နဲ့ တစ်ပြေးညီဖြစ်အောင် ထိန်းသိမ်းပြုပြင်ပေးပါတယ်။',
     th: 'Product Designer ที่มีประสบการณ์ด้านเว็บและการออกแบบผลิตภัณฑ์กว่า 9 ปี โดยเป็นงาน UI/UX กว่า 6 ปี เคยออกแบบระบบ POS โลจิสติกส์ ระบบจัดการโรงแรม และระบบสำหรับร้านค้า ทั้งบนเว็บและมือถือ ทำงานตั้งแต่ User Flow และ Wireframe ไปจนถึง Prototype ที่กดใช้งานได้จริง แล้วนำไปทดสอบ โดยใช้ Design System ช่วยให้งานทั้งหมดสอดคล้องกัน',
   } as Localized,
   stats: [
